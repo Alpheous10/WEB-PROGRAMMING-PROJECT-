@@ -1,0 +1,5 @@
+<?php
+require_once __DIR__.'/config/db.php';require_once __DIR__.'/includes/functions.php';require_login();
+$id=(int)($_GET['id']??0);$stmt=$pdo->prepare('SELECT full_name,email,interests,bio,phone,location,profile_picture,created_at FROM users WHERE id=?');$stmt->execute([$id]);$member=$stmt->fetch();if(!$member){http_response_code(404);$pageTitle='Member not found';require __DIR__.'/includes/header.php';echo '<section class="card"><h1>Member not found</h1></section>';require __DIR__.'/includes/footer.php';exit;}
+$pageTitle=e($member['full_name']).' | YMCA Sierra Leone';require __DIR__.'/includes/header.php';
+?><section class="card"><h1><?=e($member['full_name'])?></h1><?php if($member['profile_picture']):?><img class="avatar" src="<?=e($member['profile_picture'])?>" alt=""><?php endif?><p><?=e($member['bio'])?></p><p><strong>Interests:</strong> <?=e($member['interests'])?></p><p><strong>Location:</strong> <?=e($member['location'])?></p></section><?php require __DIR__.'/includes/footer.php'; ?>
