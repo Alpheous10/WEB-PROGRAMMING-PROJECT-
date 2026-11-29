@@ -1,3 +1,59 @@
+<?php
+require_once __DIR__.'/config/db.php';
+require_once __DIR__.'/includes/functions.php';
+require_login();
+
+$category=trim($_GET['category']??'');
+$search=trim($_GET['q']??'');
+$sql='SELECT * FROM resources WHERE 1=1';
+$params=[];
+if($category!==''){
+  $sql.=' AND category=?';
+  $params[]=$category;
+}
+if($search!==''){
+  $sql.=' AND (title LIKE ? OR description LIKE ?)';
+  $q='%'.$search.'%';
+  $params[]=$q;
+  $params[]=$q;
+}
+
+$sql.=' ORDER BY created_at DESC';
+$stmt=$pdo->prepare($sql);
+$stmt->execute($params);
+$resources=$stmt->fetchAll();
+
+if($_SERVER['REQUEST_METHOD']==='POST'&&verify_csrf()&&isset($_POST['complete_resource'])){
+  $rid=(int)$_POST['complete_resource'];
+  $pdo->prepare('INSERT INTO training_progress(user_id,resource_id,course_name,percent_complete) VALUES(?,?,(SELECT title FROM resources WHERE id=?),100) ON DUPLICATE KEY UPDATE percent_complete=100')->execute([(int)$_SESSION['user_id'],$rid,$rid]);
+  flash('success','Resource marked complete.');
+  redirect('resources.php');
+}
+
+$pageTitle='Resources | YMCA Sierra Leone';
+require __DIR__.'/includes/header.php';
+?>
+<header class="page-intro"><span class="eyebrow">Learn together</span><h1>Resource library</h1></header>
+<form class="toolbar card" method="get">
+  <div class="field"><label for="q">Search</label><input id="q" name="q" value="<?=e($search)?>"></div>
+  <div class="field"><label for="category">Category</label><input id="category" name="category" value="<?=e($category)?>"></div>
+  <button class="button button-primary">Filter</button>
+</form>
+<section class="grid">
+  <?php foreach($resources as$r):?>
+  <article class="card">
+    <span class="eyebrow"><?=e($r['category'])?></span>
+    <h2><?=e($r['title'])?></h2>
+    <p><?=e($r['description'])?></p>
+    <div class="row wrap">
+      <a class="button button-outline" href="<?=e($r['file_or_url'])?>" target="_blank" rel="noopener">Open resource</a>
+      <form method="post"><?=csrf_field()?><input type="hidden" name="complete_resource" value="<?= (int)$r['id'] ?>"><button class="button button-primary">Mark complete</button></form>
+    </div>
+  </article>
+  <?php endforeach?>
+</section>
+<?php require __DIR__.'/includes/footer.php'; ?>
+<?php exit; ?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -12,9 +68,9 @@
 <body>
   <!-- BEGIN SHARED HEADER -->
   <header class="site-header"><div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="YMCA Sierra Leone home"><span class="brand-mark"><img src="assets/logo.png" alt="YMCA Sierra Leone logo"></span><span class="brand-name"><strong>YMCA SIERRA LEONE</strong><span>Members’ community</span></span></a>
+    <a class="brand" href="index.php" aria-label="YMCA Sierra Leone home"><span class="brand-mark"><img src="assets/logo.png" alt="YMCA Sierra Leone logo"></span><span class="brand-name"><strong>YMCA SIERRA LEONE</strong><span>Membersâ€™ community</span></span></a>
     <button class="nav-toggle" type="button" data-nav-toggle aria-controls="public-nav" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span>Menu</span></button>
-    <!-- BEGIN SHARED NAVIGATION --><nav class="site-nav" id="public-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="events.html">Events</a><a href="resources.html" aria-current="page">Resources</a><a href="community.html">Community</a><a href="login.html">Login</a><a href="signup.html">Sign up</a></nav><!-- END SHARED NAVIGATION -->
+    <!-- BEGIN SHARED NAVIGATION --><nav class="site-nav" id="public-nav" aria-label="Main navigation"><a href="index.php">Home</a><a href="about.php">About</a><a href="events.php">Events</a><a href="resources.php" aria-current="page">Resources</a><a href="community.php">Community</a><a href="login.php">Login</a><a href="signup.php">Sign up</a></nav><!-- END SHARED NAVIGATION -->
   </div></header><!-- END SHARED HEADER -->
 
   <main class="container page-main">
@@ -59,13 +115,13 @@
       <div class="resource-empty" data-resource-empty hidden role="status"><div class="empty-illustration" aria-hidden="true"><span class="empty-shape empty-shape--one"></span><span class="empty-shape empty-shape--two"></span><span class="empty-shape empty-shape--three"></span><span class="empty-search"></span></div><h2>No matching resources</h2><p>Try another search or choose a different category to explore the library.</p><button class="button button-quiet button-small" type="button" data-resource-reset>Clear filters</button></div>
     </section>
 
-    <section class="card external-resources section" aria-labelledby="external-title"><div class="card-heading"><div><span class="eyebrow">More to explore</span><h2 id="external-title">From the YMCA Sierra Leone website</h2></div></div><p>Visit these pages on the YMCA Sierra Leone website:</p><ul class="external-link-list"><li><a href="https://sierraleoneymca.org/publications-2/" target="_blank" rel="noopener noreferrer">Publications <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="https://sierraleoneymca.org/reports/" target="_blank" rel="noopener noreferrer">Reports <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li></ul></section>
+    <section class="card external-resources section" aria-labelledby="external-title"><div class="card-heading"><div><span class="eyebrow">More to explore</span><h2 id="external-title">From the YMCA Sierra Leone website</h2></div></div><p>Visit these pages on the YMCA Sierra Leone website:</p><ul class="external-link-list"><li><a href="https://sierraleoneymca.org/publications-2/" target="_blank" rel="noopener noreferrer">Publications <span aria-hidden="true">â†—</span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="https://sierraleoneymca.org/reports/" target="_blank" rel="noopener noreferrer">Reports <span aria-hidden="true">â†—</span><span class="sr-only"> (opens in a new tab)</span></a></li></ul></section>
   </main>
 
   <!-- BEGIN SHARED FOOTER -->
   <footer class="site-footer"><div class="container"><div class="footer-grid">
-    <nav aria-label="Explore"><h2>Explore</h2><ul><li><a href="about.html">About YMCA Sierra Leone</a></li><li><a href="events.html">Events</a></li><li><a href="resources.html">Resources</a></li><li><a href="community.html">Community</a></li></ul></nav>
-    <nav aria-label="Member links"><h2>Members</h2><ul><li><a href="index.html">Home</a></li><li><a href="login.html">Login</a></li><li><a href="signup.html">Sign up</a></li><li><a href="mentorship.html">Mentorship</a></li></ul></nav>
+    <nav aria-label="Explore"><h2>Explore</h2><ul><li><a href="about.php">About YMCA Sierra Leone</a></li><li><a href="events.php">Events</a></li><li><a href="resources.php">Resources</a></li><li><a href="community.php">Community</a></li></ul></nav>
+    <nav aria-label="Member links"><h2>Members</h2><ul><li><a href="index.php">Home</a></li><li><a href="login.php">Login</a></li><li><a href="signup.php">Sign up</a></li><li><a href="mentorship.php">Mentorship</a></li></ul></nav>
     <address><h2>Contact</h2><p>32 Fort Street, Freetown, Sierra Leone<br>P.O. Box 243, Freetown</p><p><a href="tel:+23222223608">+232-22-223608</a><br><a href="tel:+23278952818">+232-78-952818</a><br>WhatsApp: <a href="https://wa.me/23278952805">+232-78-952805</a></p><p><a href="mailto:info@ymcasierraleone.org">info@ymcasierraleone.org</a><br><a href="mailto:ymcasl@yahoo.co.uk">ymcasl@yahoo.co.uk</a></p></address>
   </div><div class="footer-bottom">Academic project, not the official YMCA Sierra Leone website.</div></div></footer><!-- END SHARED FOOTER -->
 </body>
