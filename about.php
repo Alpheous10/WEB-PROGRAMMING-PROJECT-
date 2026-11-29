@@ -13,18 +13,18 @@
   <!-- BEGIN SHARED HEADER -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="YMCA Sierra Leone home"><span class="brand-mark"><img src="assets/logo.png" alt="YMCA Sierra Leone logo"></span><span class="brand-name"><strong>YMCA SIERRA LEONE</strong><span>Members’ community</span></span></a>
+      <a class="brand" href="index.php" aria-label="YMCA Sierra Leone home"><span class="brand-mark"><img src="assets/logo.png" alt="YMCA Sierra Leone logo"></span><span class="brand-name"><strong>YMCA SIERRA LEONE</strong><span>Membersâ€™ community</span></span></a>
       <button class="nav-toggle" type="button" data-nav-toggle aria-controls="public-nav" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span>Menu</span></button>
       <!-- BEGIN SHARED NAVIGATION -->
       <nav class="site-nav" id="public-nav" aria-label="Main navigation">
-        <a href="index.html">Home</a><a href="about.html" aria-current="page">About</a><a href="events.html">Events</a><a href="resources.html">Resources</a><a href="community.html">Community</a><a href="login.html">Login</a><a href="signup.html">Sign up</a>
+        <a href="index.php">Home</a><a href="about.php" aria-current="page">About</a><a href="events.php">Events</a><a href="resources.php">Resources</a><a href="community.php">Community</a><a href="login.php">Login</a><a href="signup.php">Sign up</a>
       </nav><!-- END SHARED NAVIGATION -->
     </div>
   </header><!-- END SHARED HEADER -->
 
   <main class="container page-main">
     <header class="page-intro">
-      <span class="eyebrow">Our story · Our people</span>
+      <span class="eyebrow">Our story Â· Our people</span>
       <h1>About YMCA Sierra Leone</h1>
       <p>Discover the organisation, values and hospitality that are part of YMCA Sierra Leone.</p>
     </header>
@@ -37,7 +37,7 @@
 
       <section class="card vision-card" aria-labelledby="vision-title">
         <span class="eyebrow">Our vision</span>
-        <h2 id="vision-title">“Empowering Young People for the African Renaissance.”</h2>
+        <h2 id="vision-title">â€œEmpowering Young People for the African Renaissance.â€</h2>
       </section>
 
       <section class="card" aria-labelledby="values-title">
@@ -102,8 +102,8 @@
 
   <!-- BEGIN SHARED FOOTER -->
   <footer class="site-footer"><div class="container"><div class="footer-grid">
-    <nav aria-label="Explore"><h2>Explore</h2><ul><li><a href="about.html">About YMCA Sierra Leone</a></li><li><a href="events.html">Events</a></li><li><a href="resources.html">Resources</a></li><li><a href="community.html">Community</a></li></ul></nav>
-    <nav aria-label="Member links"><h2>Members</h2><ul><li><a href="index.html">Home</a></li><li><a href="login.html">Login</a></li><li><a href="signup.html">Sign up</a></li><li><a href="mentorship.html">Mentorship</a></li></ul></nav>
+    <nav aria-label="Explore"><h2>Explore</h2><ul><li><a href="about.php">About YMCA Sierra Leone</a></li><li><a href="events.php">Events</a></li><li><a href="resources.php">Resources</a></li><li><a href="community.php">Community</a></li></ul></nav>
+    <nav aria-label="Member links"><h2>Members</h2><ul><li><a href="index.php">Home</a></li><li><a href="login.php">Login</a></li><li><a href="signup.php">Sign up</a></li><li><a href="mentorship.php">Mentorship</a></li></ul></nav>
     <address><h2>Contact</h2><p>32 Fort Street, Freetown, Sierra Leone<br>P.O. Box 243, Freetown</p><p><a href="tel:+23222223608">+232-22-223608</a><br><a href="tel:+23278952818">+232-78-952818</a><br>WhatsApp: <a href="https://wa.me/23278952805">+232-78-952805</a></p><p><a href="mailto:info@ymcasierraleone.org">info@ymcasierraleone.org</a><br><a href="mailto:ymcasl@yahoo.co.uk">ymcasl@yahoo.co.uk</a></p></address>
   </div><div class="footer-bottom">Academic project, not the official YMCA Sierra Leone website.</div></div></footer><!-- END SHARED FOOTER -->
 </body>
