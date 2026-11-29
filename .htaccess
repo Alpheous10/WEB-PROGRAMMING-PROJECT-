@@ -1,0 +1,4 @@
+Options -Indexes
+ErrorDocument 404 /WEB-PROGRAMMING-PROJECT-/404.php
+RewriteEngine On
+RewriteRule ^([^.]+)\.html$ $1.php [R=301,L]

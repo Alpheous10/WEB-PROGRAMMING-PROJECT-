@@ -117,3 +117,43 @@ Project Status
 
 Done: registration, login, logout, basic dashboard.
 In progress: profiles, events, resources, community, mentorship, admin panel
+
+# YMCA Sierra Leone Members’ Community
+
+A PHP/MySQL community management platform developed for DCOMP207 Web Programming.
+
+## Demo credentials
+
+- Administrator: `admin@ymcasl.org` / `Admin@2026!`
+- Sample member: `alpheous@ymcasl.org` / `Member@2026!`
+
+## Setup
+
+1. Place the project in XAMPP `htdocs`.
+2. Start Apache and MySQL.
+3. Import `database.sql` through phpMyAdmin.
+4. Confirm `config/config.local.php` uses database `ymca_sl`, user `root`, and an empty password.
+5. Visit `http://localhost/web%20programming/WEB-PROGRAMMING-PROJECT-/index.php`.
+
+## Structure
+
+- Public and member PHP pages in the project root
+- `admin/` guarded administration pages
+- `includes/` shared header, footer and security helpers
+- `config/` PDO and local credentials
+- `uploads/` profile and resource uploads
+- `assets/` CSS and presentation files
+- `docs/` ERD, architecture and screenshot checklist
+- `database.sql` database schema and seed data
+
+## Team
+
+Team member names and roles should be added before submission.
+
+## Live link
+
+No deployment URL has been supplied yet. Add the public hosting URL after deployment.
+
+## Security
+
+The platform uses password hashing, prepared PDO statements, CSRF tokens, secure sessions, role guards, output escaping and upload validation.

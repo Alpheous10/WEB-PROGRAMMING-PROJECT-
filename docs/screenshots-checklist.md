@@ -1,0 +1,25 @@
+# Screenshot Checklist
+
+- Homepage desktop and mobile
+- About page
+- Signup validation and successful registration
+- Login wrong-password state
+- Member dashboard
+- Profile with default avatar
+- Profile after picture upload
+- Events list with type/search filter
+- Event details with registered and full states
+- Resource library
+- Community topic list and search
+- Topic with reply form and replies
+- Mentorship available mentors
+- Mentorship incoming and outgoing status
+- Admin analytics dashboard
+- Admin users list
+- Admin events management and registrants
+- Admin resources management
+- Admin moderation
+- Admin reports and CSV export
+- Logout state
+- Logged-out protected-page redirect
+- 404 page
