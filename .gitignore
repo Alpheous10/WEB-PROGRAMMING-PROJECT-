@@ -2,6 +2,8 @@ config/config.local.php
 config/config.production.php
 uploads/*
 !uploads/.gitkeep
+!uploads/.htaccess
+!uploads/index.html
 !uploads/profiles/
 uploads/profiles/*
 !uploads/profiles/.gitkeep
