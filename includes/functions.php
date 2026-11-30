@@ -76,6 +76,78 @@ function site_url(string $path = ''): string
     return $scheme . '://' . $host . site_path($path);
 }
 
+function request_exceeds_post_max_size(): bool
+{
+    $contentLength = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
+    $postMaxSize = trim((string)ini_get('post_max_size'));
+    if ($contentLength <= 0 || $postMaxSize === '' || $postMaxSize === '0') {
+        return false;
+    }
+
+    if (!preg_match('/\A(\d+(?:\.\d+)?)\s*([KMG]?)B?\z/i', $postMaxSize, $matches)) {
+        return false;
+    }
+
+    $multiplier = match (strtoupper($matches[2])) {
+        'G' => 1024 * 1024 * 1024,
+        'M' => 1024 * 1024,
+        'K' => 1024,
+        default => 1,
+    };
+
+    return $contentLength > (int)((float)$matches[1] * $multiplier);
+}
+
+function store_uploaded_file(array $file, string $relativeDirectory, array $allowedTypes, int $maxBytes): string
+{
+    $uploadError = (int)($file['error'] ?? UPLOAD_ERR_NO_FILE);
+    if ($uploadError === UPLOAD_ERR_INI_SIZE || $uploadError === UPLOAD_ERR_FORM_SIZE) {
+        throw new InvalidArgumentException('The file exceeds the server upload limit. Choose a smaller file.');
+    }
+    if ($uploadError !== UPLOAD_ERR_OK) {
+        throw new RuntimeException('The upload could not be completed. Please try again.');
+    }
+    if ((int)($file['size'] ?? 0) <= 0 || (int)$file['size'] > $maxBytes) {
+        throw new InvalidArgumentException('The file must be no larger than ' . (int)($maxBytes / 1024 / 1024) . ' MB.');
+    }
+
+    $extension = strtolower(pathinfo((string)($file['name'] ?? ''), PATHINFO_EXTENSION));
+    if (!isset($allowedTypes[$extension])) {
+        throw new InvalidArgumentException('This file type is not allowed.');
+    }
+    if (!class_exists(finfo::class)) {
+        throw new RuntimeException('Uploads are unavailable because PHP Fileinfo is not enabled.');
+    }
+
+    $temporaryPath = (string)($file['tmp_name'] ?? '');
+    if ($temporaryPath === '' || !is_uploaded_file($temporaryPath)) {
+        throw new RuntimeException('The uploaded file could not be verified.');
+    }
+
+    $mimeType = (new finfo(FILEINFO_MIME_TYPE))->file($temporaryPath);
+    if (!is_string($mimeType) || !in_array($mimeType, $allowedTypes[$extension], true)) {
+        throw new InvalidArgumentException('The file contents do not match an allowed file type.');
+    }
+
+    $relativeDirectory = trim(str_replace('\\', '/', $relativeDirectory), '/');
+    if ($relativeDirectory === '' || str_contains($relativeDirectory, '..')) {
+        throw new InvalidArgumentException('The upload folder is invalid.');
+    }
+
+    $targetDirectory = dirname(__DIR__) . '/' . $relativeDirectory;
+    if (!is_dir($targetDirectory) || !is_writable($targetDirectory)) {
+        throw new RuntimeException('The upload folder is not writable. Please contact the site administrator.');
+    }
+
+    $storedExtension = $extension === 'jpeg' ? 'jpg' : $extension;
+    $filename = bin2hex(random_bytes(16)) . '.' . $storedExtension;
+    if (!move_uploaded_file($temporaryPath, $targetDirectory . '/' . $filename)) {
+        throw new RuntimeException('The file could not be saved. Please try again.');
+    }
+
+    return $relativeDirectory . '/' . $filename;
+}
+
 function site_image(string $key, bool $priority = false, string $class = ''): string
 {
     static $images;
