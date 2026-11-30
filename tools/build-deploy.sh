@@ -26,7 +26,8 @@ cp "$project_root/uploads/.htaccess" "$project_root/uploads/index.html" "$projec
 cp "$project_root/uploads/profiles/.gitkeep" "$staging_directory/uploads/profiles/"
 cp "$project_root/uploads/resources/.gitkeep" "$staging_directory/uploads/resources/"
 
-find "$staging_directory" -name .DS_Store -type f -delete
+find "$staging_directory" -type d \( -name .git -o -name node_modules \) -prune -exec rm -rf {} +
+find "$staging_directory" -type f \( -name .DS_Store -o -name '*.log' -o -name '.env' -o -name '.env.*' -o -name '*.sql' -o -name 'config.local.php' -o -name 'config.production.php' \) -delete
 rm -f "$archive"
 (cd "$staging_directory" && zip -q -X -r "$archive" .)
 
