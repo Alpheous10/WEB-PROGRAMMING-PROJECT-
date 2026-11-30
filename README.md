@@ -6,7 +6,7 @@ The portal includes member registration and login, profiles, events, learning re
 
 ## Requirements
 
-- PHP 8 with PDO MySQL
+- PHP 8.1 or later with PDO MySQL and Fileinfo
 - MySQL or MariaDB
 - Apache (XAMPP is suitable)
 - A web browser
@@ -15,22 +15,30 @@ The portal includes member registration and login, profiles, events, learning re
 
 1. Copy or clone the repository into the web server's document root (for XAMPP, `htdocs`). The folder may be named `ymca-sl-portal` or another name; no code requires the screenshot-timestamp folder name.
 2. Start Apache and MySQL.
-3. In phpMyAdmin, import the root-level `database.sql`. It creates and selects the `ymca_sl` database using `utf8mb4`.
+3. In phpMyAdmin, create/select the local `ymca_sl` database and import the root-level `database.sql`. It uses `utf8mb4` and drops existing project tables before recreating them, so use it only in a local development database.
 4. Copy `config/config.sample.php` to `config/config.local.php` and set the local database connection values. Do not commit `config.local.php`.
 5. Open `http://localhost/<project-folder>/` in a browser, replacing `<project-folder>` with the folder name under `htdocs`.
 
 The sample configuration uses the common local XAMPP defaults (`root` with an empty password). Change these values if the local MySQL installation differs.
-The shared asset URLs are root-relative and derive the project folder automatically. Set the optional `YMCA_BASE_PATH` environment variable only when the automatic path does not match your web-server setup.
+The shared asset URLs derive the project folder automatically. If needed, set `APP_BASE_PATH` in the selected config file; the older `YMCA_BASE_PATH` environment variable remains supported.
 
-## Demo accounts
+## Local demo accounts
 
-The SQL file contains seeded user records, but this repository does not publish plain-text passwords. For a fresh account, register through the site. To make that account an administrator in a local development database, run:
+The root `database.sql` contains local demonstration accounts, including an administrator hash. Do not use those seeded accounts on a live site. The production export contains no account records or default administrator. On production, register your own account and follow [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) to promote it safely.
+
+For a fresh local account, register through the site. To make that account an administrator in the local development database, run:
 
 ```sql
 UPDATE users SET role = 'admin' WHERE email = 'your-email@example.com';
 ```
 
 Sign out and back in for the role change to take effect. Use only local test accounts for this academic project.
+
+## Production setup
+
+The shared-host SQL export is [`database/production.sql`](database/production.sql). It creates the tables and seeds five verified learning resources, but does not insert users or personal data. Import it into an already-created empty database; it does not create or select a database. The first admin is created after signup using the SQL example described in the deployment guide.
+
+To prepare an upload package and follow the InfinityFree steps, see [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). The package builder uses the macOS/Linux `zip` command and writes the ignored ZIP into `deploy/`.
 
 ## Seed data notes
 
@@ -64,10 +72,14 @@ Image slots and local offline fallbacks are centralized in `includes/images.php`
 
 Passwords are hashed, database queries use PDO prepared statements, output is escaped, forms use CSRF tokens, and admin pages apply role checks. Local configuration and uploaded files are excluded from Git. Do not add credentials, `.env` files or real member uploads to commits.
 
+The footer email addresses are `mailto:` links only. The portal does not send email or depend on `mail()`; password reset and email delivery are not implemented.
+
+> **Info:** Free hosting does not guarantee uptime and may enforce account, traffic, storage or upload limits. Outgoing mail may not work on a free plan. This project does not rely on outgoing mail.
+
 ## Team
 
 Team member names and roles should be added before submission.
 
 ## Live link
 
-No deployment URL has been supplied yet. Add the public hosting URL after deployment.
+Not deployed yet
