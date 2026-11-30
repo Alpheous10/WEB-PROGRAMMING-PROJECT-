@@ -154,18 +154,18 @@ INSERT INTO event_registrations(event_id,user_id,status) VALUES
 (1,2,'registered'),(2,2,'registered'),(3,2,'registered'),(4,3,'registered'),(1,4,'attended'),(5,6,'registered'),(6,7,'registered'),(3,8,'registered'),(1,5,'attended');
 
 INSERT INTO resources(title,description,category,file_or_url,type,uploaded_by) VALUES
-('Career Guidance Handbook','A practical guide to career planning and job readiness.','Career Readiness','https://example.org/career-guidance','link',1),
+('ILO Youth Employment Overview','Information from the ILO about youth employment.','Career Readiness','https://www.ilo.org/topics-and-sectors/youth-employment','link',1),
 ('Introduction to Web Basics','Foundations of HTML, CSS and responsive web pages.','Web Development','https://developer.mozilla.org/en-US/docs/Learn','link',1),
 ('CV and Interview Checklist','Prepare a strong CV and practise interview answers.','Career Readiness','https://example.org/cv-checklist','link',1),
-('Youth Leadership Toolkit','Exercises and principles for inclusive community leadership.','Leadership','https://example.org/leadership-toolkit','link',1),
+('Adolescent Participation and Civic Engagement','UNICEF guidance on adolescent participation and civic engagement.','Leadership','https://www.unicef.org/documents/engaged-and-heard-guidelines-adolescent-participation-and-civic-engagement','link',1),
 ('Personal Budget Template','A simple worksheet for income, expenses and savings.','Financial Literacy','https://example.org/budget-template','link',1),
 ('Starting a Small Enterprise','Steps for validating and launching a small business.','Entrepreneurship','https://example.org/enterprise-guide','link',1),
-('Community Health Awareness','Basic health, hygiene and wellbeing guidance for communities.','Health','https://example.org/community-health','link',1),
+('WHO Health Promotion','World Health Organization information about health promotion.','Health','https://www.who.int/health-topics/health-promotion','link',1),
 ('Digital Safety for Young People','Recognise scams and protect private information online.','Web Development','https://example.org/digital-safety','link',1),
 ('Faith and Service Reflection','A reflective guide to serving communities with purpose.','Leadership','https://example.org/faith-service','link',1),
 ('Volunteer Project Planner','Plan roles, tasks and timelines for community projects.','Leadership','https://example.org/project-planner','link',1),
 ('Financial Planning Basics','Understand goals, budgets and responsible saving.','Financial Literacy','https://example.org/financial-planning','link',1),
-('Healthy Living Guide','Everyday habits for nutrition and wellbeing.','Health','https://example.org/healthy-living','link',1);
+('WHO Healthy Diet','World Health Organization advice on healthy eating and nutrition.','Health','https://www.who.int/news-room/fact-sheets/detail/healthy-diet','link',1);
 
 INSERT INTO training_progress(user_id,course_name,percent_complete) VALUES
 (2,'Digital Skills Workshop',75),(2,'Leadership Basics',40),(2,'Career Readiness',20),(3,'Entrepreneurship Training',60),(4,'Web Development Foundations',85),(5,'Community Health',55),(6,'Web Development Foundations',30),(7,'Financial Literacy',70),(8,'Career Readiness',45),(9,'Leadership Basics',35);

@@ -34,7 +34,7 @@ Sign out and back in for the role change to take effect. Use only local test acc
 
 ## Seed data notes
 
-The sample resource records still use `example.org` URLs because verified destinations were not supplied. Replace those links with confirmed learning materials before presenting the resource library.
+Four sample resource records now link to verified ILO, UNICEF and WHO pages. Eight other sample resource records still use `example.org` URLs; replace them with confirmed learning materials before presenting the resource library. These changes apply to the SQL seed data, so an existing local database will need the matching resource records updated separately.
 
 ## Project structure
 
