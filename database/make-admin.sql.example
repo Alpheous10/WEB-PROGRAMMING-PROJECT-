@@ -1,0 +1,6 @@
+-- Replace the email below with the address used to sign up on the live site.
+UPDATE users
+SET role = 'admin'
+WHERE email = 'replace-with-your-live-account@example.com'
+  AND is_active = 1
+LIMIT 1;
