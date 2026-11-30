@@ -1,43 +1,30 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#FFF8EE">
-  <meta name="description" content="A learning and community platform for YMCA Sierra Leone members, mentors and young people.">
-  <title>YMCA Sierra Leone | Membersâ€™ Community</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
-</head>
-<body>
-  <!-- BEGIN SHARED HEADER -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.php" aria-label="YMCA Sierra Leone home">
-        <span class="brand-mark"><img src="assets/logo.png" alt="Y"></span>
-        <span class="brand-name"><strong>YMCA SIERRA LEONE</strong><span>Membersâ€™ community</span></span>
-      </a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-controls="public-nav" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span>Menu</span></button>
-      <!-- BEGIN SHARED NAVIGATION -->
-      <nav class="site-nav" id="public-nav" aria-label="Main navigation">
-        <a href="index.php" aria-current="page">Home</a><a href="about.php">About</a><a href="events.php">Events</a><a href="resources.php">Resources</a><a href="community.php">Community</a><a href="login.php">Login</a><a href="signup.php">Sign up</a>
-      </nav><!-- END SHARED NAVIGATION -->
-    </div>
-  </header><!-- END SHARED HEADER -->
+<?php
+require_once __DIR__ . '/config/db.php';
+require_once __DIR__ . '/includes/functions.php';
+$eventStatement = $pdo->prepare('SELECT id, title, location, event_date FROM events WHERE event_date >= NOW() ORDER BY event_date LIMIT 3');
+$eventStatement->execute();
+$upcomingEvents = $eventStatement->fetchAll();
+$pageTitle = 'YMCA Sierra Leone | Members’ Community';
+require __DIR__ . '/includes/header.php';
+?>
 
-  <main class="container page-main">
     <section class="card hero-card" id="about" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <span class="eyebrow">Since 1912 Â· Freetown, Sierra Leone</span>
+        <span class="eyebrow">Since 1912 · Freetown, Sierra Leone</span>
         <h1 id="hero-title">Empowering Young People for the African Renaissance.</h1>
         <p>YMCA Sierra Leone is an ecumenical Christian organisation enhancing the capacity of young people through collaborative approaches for self-reliance and holistic development.</p>
         <div class="hero-actions"><a class="button button-primary" href="signup.php">Join the community</a><a class="button button-outline" href="login.php">Member login</a></div>
       </div>
-      <div class="hero-art" aria-hidden="true"><div class="hero-art-inner">Learn<br>Serve<br>Lead</div></div>
+      <div class="hero-photo"><?= site_image('hero', true) ?><span class="hero-photo__label">Learn · Serve · Lead</span></div>
     </section>
 
-    <section class="stats-strip" aria-label="YMCA Sierra Leone at a glance">
-      <div class="stat"><strong>1912</strong><span>Founded</span></div><div class="stat"><strong><!-- PHP: echo member count -->1,000+</strong><span>Members</span></div><div class="stat"><strong><!-- PHP: echo staff count -->100</strong><span>Staff</span></div><div class="stat"><strong><!-- PHP: echo community count -->23</strong><span>Communities</span></div>
+    <section class="section" aria-labelledby="programmes-heading">
+      <div class="section-title"><div><span class="eyebrow">Take part</span><h2 id="programmes-heading">Learn, practise and serve</h2></div><p>Find a place to build skills, share what you know and take part in your community.</p></div>
+      <div class="programme-grid">
+        <article class="card programme-card"><?= site_image('training') ?><div class="programme-card__body"><h3>Skills training</h3><p>Explore learning sessions and practical workshops.</p></div></article>
+        <article class="card programme-card"><?= site_image('livelihoods') ?><div class="programme-card__body"><h3>Livelihoods</h3><p>Find ideas and learning materials for work and enterprise.</p></div></article>
+        <article class="card programme-card"><?= site_image('community') ?><div class="programme-card__body"><h3>Community service</h3><p>Meet other members and take part in local activities.</p></div></article>
+      </div>
     </section>
 
     <section class="section" id="values" aria-labelledby="values-heading">
@@ -55,27 +42,20 @@
     <section class="section card" id="bulletin" aria-labelledby="bulletin-heading">
       <div class="section-title"><div><span class="eyebrow">Learn, connect, take part</span><h2 id="bulletin-heading">Upcoming events</h2></div><a href="events.php">Browse all events</a></div>
       <div class="bulletin-list">
-        <!-- REPEATABLE: one event card per database row -->
-        <!-- PLACEHOLDER: replace with real event data -->
-        <article class="event-teaser"><div class="date-block"><strong>12</strong><span>Dec Â· Sat</span></div><div><h3>Community Leadership Training</h3><p>Venue to be confirmed Â· 10:00</p></div><a href="login.php">Sign in to register</a></article>
-        <!-- PLACEHOLDER: replace with real event data -->
-        <article class="event-teaser"><div class="date-block"><strong>19</strong><span>Dec Â· Sat</span></div><div><h3>Digital Skills Masterclass</h3><p>Time and venue to be confirmed</p></div><a href="login.php">Sign in to register</a></article>
-        <!-- PLACEHOLDER: replace with real event data -->
-        <article class="event-teaser"><div class="date-block"><strong>09</strong><span>Jan Â· Sat</span></div><div><h3>Youth Career Fair Preparation</h3><p>Time and venue to be confirmed</p></div><a href="login.php">Sign in to register</a></article>
+        <?php foreach ($upcomingEvents as $event): ?>
+          <article class="event-teaser">
+            <div class="date-block"><strong><?= e(date('d', strtotime($event['event_date']))) ?></strong><span><?= e(date('M · D', strtotime($event['event_date']))) ?></span></div>
+            <div><h3><a href="<?= e(site_path('event.php')) ?>?id=<?= (int)$event['id'] ?>"><?= e($event['title']) ?></a></h3><p><?= e($event['location']) ?> · <?= e(date('H:i', strtotime($event['event_date']))) ?></p></div>
+            <a href="<?= e(site_path('login.php')) ?>">Sign in to register</a>
+          </article>
+        <?php endforeach; ?>
+        <?php if (!$upcomingEvents): ?>
+          <div class="empty-state">
+            <?= site_image('events') ?>
+            <h3>No upcoming events just yet</h3>
+            <p>Check back for new workshops and activities.</p>
+          </div>
+        <?php endif; ?>
       </div>
     </section>
-  </main>
-
-  <!-- BEGIN SHARED FOOTER -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <nav aria-label="Explore"><h2>Explore</h2><ul><li><a href="about.php">About YMCA Sierra Leone</a></li><li><a href="events.php">Events</a></li><li><a href="resources.php">Resources</a></li><li><a href="community.php">Community</a></li></ul></nav>
-        <nav aria-label="Member links"><h2>Members</h2><ul><li><a href="index.php">Home</a></li><li><a href="login.php">Login</a></li><li><a href="signup.php">Sign up</a></li><li><a href="mentorship.php">Mentorship</a></li></ul></nav>
-        <address><h2>Contact</h2><p>32 Fort Street, Freetown, Sierra Leone<br>P.O. Box 243, Freetown</p><p><a href="tel:+23222223608">+232-22-223608</a><br><a href="tel:+23278952818">+232-78-952818</a><br>WhatsApp: <a href="https://wa.me/23278952805">+232-78-952805</a></p><p><a href="mailto:info@ymcasierraleone.org">info@ymcasierraleone.org</a><br><a href="mailto:ymcasl@yahoo.co.uk">ymcasl@yahoo.co.uk</a></p></address>
-      </div>
-      <div class="footer-bottom">Academic project, not the official YMCA Sierra Leone website.</div>
-    </div>
-  </footer><!-- END SHARED FOOTER -->
-</body>
-</html>
+<?php require __DIR__ . '/includes/footer.php'; ?>
