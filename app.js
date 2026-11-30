@@ -377,3 +377,83 @@ if (eventCards.length > 0) {
     filterEvents();
 
 }
+
+
+// ==========================================
+// EVENT REGISTRATION FUNCTIONALITY
+// ==========================================
+
+const registrationButtons = document.querySelectorAll(
+    "[data-register-event]"
+);
+
+registrationButtons.forEach((button) => {
+
+    const eventCard = button.closest("[data-event-card]");
+
+    if (!eventCard) return;
+
+    const eventId = eventCard.dataset.eventId;
+
+    if (!eventId) return;
+
+    const storageKey = `ymca-registration-${eventId}`;
+
+    // Restore saved registration
+    function updateRegistrationUI(isRegistered) {
+
+        eventCard.dataset.registered = String(isRegistered);
+
+        button.textContent = isRegistered
+            ? "Cancel Registration"
+            : "Register";
+
+        button.setAttribute(
+            "aria-pressed",
+            String(isRegistered)
+        );
+
+    }
+
+    // Check saved registration
+    const savedRegistration =
+        localStorage.getItem(storageKey) === "true";
+
+    updateRegistrationUI(savedRegistration);
+
+    // Register or cancel registration
+    button.addEventListener("click", () => {
+
+        const isRegistered =
+            eventCard.dataset.registered === "true";
+
+        const newRegistrationStatus = !isRegistered;
+
+        localStorage.setItem(
+            storageKey,
+            String(newRegistrationStatus)
+        );
+
+        updateRegistrationUI(newRegistrationStatus);
+
+        // Update registered-only filtering
+        const registeredFilter = document.querySelector(
+            "[data-event-registered]"
+        );
+
+        if (registeredFilter) {
+            registeredFilter.dispatchEvent(
+                new Event("change", { bubbles: true })
+            );
+        }
+
+        alert(
+            newRegistrationStatus
+                ? "You have successfully registered for this event!"
+                : "Your event registration has been cancelled."
+        );
+
+    });
+
+});
+
