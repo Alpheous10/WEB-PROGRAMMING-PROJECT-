@@ -33,7 +33,7 @@ return [
     'about' => [
         'url' => 'https://images.unsplash.com/photo-1649486116210-69085e3f164a?auto=format&fit=crop&w=1400&h=560&q=75',
         'fallback' => 'assets/images/fallback-community.svg',
-        'alt' => 'Schoolgirls gather outside together in Freetown.',
+        'alt' => 'A group of students in maroon uniforms gathers outdoors.',
         'credit_name' => 'Random Institute',
         'credit_url' => 'https://unsplash.com/@randominstitute',
         'width' => 1400,
