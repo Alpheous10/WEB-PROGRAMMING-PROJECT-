@@ -1,7 +1,13 @@
 config/config.local.php
 uploads/*
-!uploads/**/.gitkeep
+!uploads/.gitkeep
+!uploads/profiles/
+uploads/profiles/*
+!uploads/profiles/.gitkeep
 .vscode/
 *.log
 .DS_Store
 Thumbs.db
+.env
+.env.*
+!.env.example
