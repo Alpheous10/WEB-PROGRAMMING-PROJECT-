@@ -10,7 +10,46 @@ function csrf_field(): string { return '<input type="hidden" name="csrf_token" v
 function verify_csrf(): bool { return isset($_POST['csrf_token'], $_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $_POST['csrf_token']); }
 function flash($key, $message = null) { if ($message !== null) { $_SESSION['flash'][$key] = $message; return; } $value = $_SESSION['flash'][$key] ?? null; unset($_SESSION['flash'][$key]); return $value; }
 function redirect(string $url): never { header('Location: ' . $url); exit; }
-function require_login(): void { if (empty($_SESSION['user_id'])) redirect('login.php'); }
+function require_login(): void { if (empty($_SESSION['user_id'])) redirect(site_path('login.php')); }
 function require_admin(): void { require_login(); if (($_SESSION['role'] ?? '') !== 'admin') { http_response_code(403); exit('Access denied.'); } }
 function is_logged_in(): bool { return !empty($_SESSION['user_id']); }
 function current_user(): ?array { return $_SESSION['user'] ?? null; }
+
+function site_base_path(): string
+{
+    $configuredPath = getenv('YMCA_BASE_PATH');
+    if ($configuredPath !== false) {
+        $path = '/' . trim($configuredPath, '/');
+        return $path === '/' ? '' : $path;
+    }
+
+    $scriptDirectory = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
+    if (basename($scriptDirectory) === 'admin') {
+        $scriptDirectory = dirname($scriptDirectory);
+    }
+
+    return $scriptDirectory === '/' ? '' : rtrim($scriptDirectory, '/');
+}
+
+function site_path(string $path = ''): string
+{
+    return site_base_path() . '/' . ltrim($path, '/');
+}
+
+function site_image(string $key, bool $priority = false, string $class = ''): string
+{
+    static $images;
+    $images ??= require __DIR__ . '/images.php';
+
+    if (!isset($images[$key])) {
+        throw new InvalidArgumentException('Unknown image key: ' . $key);
+    }
+
+    $image = $images[$key];
+    $loading = $priority ? 'eager' : 'lazy';
+    $fetchPriority = $priority ? ' fetchpriority="high"' : '';
+    $classAttribute = $class === '' ? '' : ' class="' . e($class) . '"';
+
+    return '<img src="' . e(site_path($image['url'])) . '" data-fallback="' . e(site_path($image['fallback'])) . '" onerror="this.onerror=null;this.src=this.dataset.fallback"' . $classAttribute
+        . ' alt="' . e($image['alt']) . '" width="' . (int)$image['width'] . '" height="' . (int)$image['height'] . '" loading="' . $loading . '" decoding="async"' . $fetchPriority . '>';
+}
