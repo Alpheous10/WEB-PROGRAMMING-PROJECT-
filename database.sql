@@ -1,5 +1,6 @@
 CREATE DATABASE IF NOT EXISTS ymca_sl CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE ymca_sl;
+SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
 SET FOREIGN_KEY_CHECKS=0;
 DROP TABLE IF EXISTS resource_views, forum_replies, forum_topics, training_progress, event_registrations, resources, mentor_profiles, mentorships, events, users;
 SET FOREIGN_KEY_CHECKS=1;
@@ -19,14 +20,14 @@ CREATE TABLE users (
  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
  last_login TIMESTAMP NULL DEFAULT NULL,
  INDEX idx_users_role(role), INDEX idx_users_created(created_at)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE mentor_profiles (
  user_id INT UNSIGNED PRIMARY KEY,
  expertise VARCHAR(255) NOT NULL,
  availability VARCHAR(255) NULL,
  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE events (
  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -40,7 +41,7 @@ CREATE TABLE events (
  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
  FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE SET NULL,
  INDEX idx_events_date(event_date), INDEX idx_events_type(type)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE event_registrations (
  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -52,7 +53,7 @@ CREATE TABLE event_registrations (
  FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE CASCADE,
  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
  INDEX idx_registration_status(status)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE resources (
  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -65,7 +66,7 @@ CREATE TABLE resources (
  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
  FOREIGN KEY (uploaded_by) REFERENCES users(id) ON DELETE SET NULL,
  INDEX idx_resources_category(category)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE resource_views (
  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -75,7 +76,7 @@ CREATE TABLE resource_views (
  UNIQUE KEY uq_resource_user(resource_id,user_id),
  FOREIGN KEY(resource_id) REFERENCES resources(id) ON DELETE CASCADE,
  FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE training_progress (
  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -87,7 +88,7 @@ CREATE TABLE training_progress (
  FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE,
  FOREIGN KEY(resource_id) REFERENCES resources(id) ON DELETE SET NULL,
  INDEX idx_progress_user(user_id)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE forum_topics (
  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -98,7 +99,7 @@ CREATE TABLE forum_topics (
  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
  FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE,
  INDEX idx_topics_category(category)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE forum_replies (
  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -108,7 +109,7 @@ CREATE TABLE forum_replies (
  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
  FOREIGN KEY(topic_id) REFERENCES forum_topics(id) ON DELETE CASCADE,
  FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE mentorships (
  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -120,7 +121,7 @@ CREATE TABLE mentorships (
  FOREIGN KEY(mentor_id) REFERENCES users(id) ON DELETE CASCADE,
  FOREIGN KEY(mentee_id) REFERENCES users(id) ON DELETE CASCADE,
  INDEX idx_mentorship_status(status)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO users(full_name,email,password_hash,role,interests,bio,phone,location,created_at) VALUES
 ('YMCA Admin','admin@ymcasl.org','$2y$10$CQEBeL.TnGf1TuLWgsgz1.ZVZUArhIcGt6m4srkJRSwbKXENzGS7W','admin','Community, Leadership','YMCA Sierra Leone platform administrator','+232 78 952 805','Freetown','2026-01-15 09:00:00'),
