@@ -58,7 +58,7 @@ Brand SVGs are in [`assets/brand/`](assets/brand/). Use the reversed logo on dar
 
 ## Image credits
 
-Image slots are centralized in `includes/images.php`. Unsplash could not be reached while this pass was prepared, so the site uses local YMCA-pattern placeholders and does not currently request or credit external photographs. [`credits.php`](credits.php) lists the photographer credits automatically when verified images are added; it also lists suggested search terms for the unfilled slots.
+Image slots and local offline fallbacks are centralized in `includes/images.php`. The site uses verified Unsplash photographs with photographer links on [`credits.php`](credits.php). Replace the local fallback artwork only when the site is expected to work offline.
 
 ## Security and local data
 

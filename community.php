@@ -43,7 +43,7 @@ require __DIR__ . '/includes/header.php';
   <h1>Member community</h1>
   <p>Ask questions, exchange ideas and encourage one another.</p>
 </header>
-<div class="page-banner"><?= site_image('community') ?></div>
+<div class="page-banner"><?= site_image('community-banner') ?></div>
 
 <section class="community-layout">
   <div class="stack">

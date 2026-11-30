@@ -49,7 +49,10 @@ function site_image(string $key, bool $priority = false, string $class = ''): st
     $loading = $priority ? 'eager' : 'lazy';
     $fetchPriority = $priority ? ' fetchpriority="high"' : '';
     $classAttribute = $class === '' ? '' : ' class="' . e($class) . '"';
+    $src = str_starts_with($image['url'], 'https://images.unsplash.com/')
+        ? $image['url']
+        : site_path($image['url']);
 
-    return '<img src="' . e(site_path($image['url'])) . '" data-fallback="' . e(site_path($image['fallback'])) . '" onerror="this.onerror=null;this.src=this.dataset.fallback"' . $classAttribute
+    return '<img src="' . e($src) . '" data-fallback="' . e(site_path($image['fallback'])) . '" onerror="this.onerror=null;this.src=this.dataset.fallback"' . $classAttribute
         . ' alt="' . e($image['alt']) . '" width="' . (int)$image['width'] . '" height="' . (int)$image['height'] . '" loading="' . $loading . '" decoding="async"' . $fetchPriority . '>';
 }
