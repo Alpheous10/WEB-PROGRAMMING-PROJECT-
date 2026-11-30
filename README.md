@@ -1,150 +1,68 @@
-# WEB-PROGRAMMING-PROJECT-
-YMCA Sierra Leone Web Portal
-============================
+# YMCA Sierra Leone Members' Community
 
-A membership web portal for YMCA Sierra Leone, built with PHP and MySQL. It expands my Assignment 1 login system into a full platform with member profiles, events, learning resources, a community forum and an admin panel.
+A PHP and MySQL member portal created for DCOMP207 Web Programming at Limkokwing University of Creative Technology, Sierra Leone. This is an academic project, not the official YMCA Sierra Leone website.
 
-This is an academic project for DCOMP207 Web Programming at Limkokwing University of Creative Technology, Sierra Leone. It is not the official YMCA Sierra Leone website.
+The portal includes member registration and login, profiles, events, learning resources, a community forum, mentorship pages and an administration area.
 
-About
------
+## Requirements
 
-YMCA Sierra Leone was established in 1912 and works from 32 Fort Street, Freetown. It supports young people through skills training, livelihoods and community programmes. This portal lets members register, follow their training, join events, use learning materials and connect with mentors, while administrators manage the platform.
-
-Features
---------
-
-- User registration and login with password hashing and sessions
-- Separate access for members and administrators
-- Member dashboard with training progress, upcoming events and resources
-- Profile page with picture upload
-- Events and workshops with registration and participation tracking
-- Resource library with downloads
-- Community forum and mentor matching
-- Admin panel for managing users, content and events, with reports
-
-Some features are still being built. See the Project Status section below.
-
-Tech Stack
-----------
-
-- PHP 8
-- MySQL / MariaDB
-- HTML5 and CSS3
-- JavaScript (no frameworks)
-- XAMPP and phpMyAdmin for local development
-
-Getting Started
----------------
-
-Requirements:
-
-- XAMPP (Apache, PHP, MySQL)
+- PHP 8 with PDO MySQL
+- MySQL or MariaDB
+- Apache (XAMPP is suitable)
 - A web browser
 
-Installation:
+## Local setup
 
-1. Clone the repository:
+1. Copy or clone the repository into the web server's document root (for XAMPP, `htdocs`). The folder may be named `ymca-sl-portal` or another name; no code requires the screenshot-timestamp folder name.
+2. Start Apache and MySQL.
+3. In phpMyAdmin, import the root-level `database.sql`. It creates and selects the `ymca_sl` database using `utf8mb4`.
+4. Copy `config/config.sample.php` to `config/config.local.php` and set the local database connection values. Do not commit `config.local.php`.
+5. Open `http://localhost/<project-folder>/` in a browser, replacing `<project-folder>` with the folder name under `htdocs`.
 
-   ```bash
-   git clone https://github.com/Alpheous10/<repo-name>.git
-   ```
+The sample configuration uses the common local XAMPP defaults (`root` with an empty password). Change these values if the local MySQL installation differs.
+The shared asset URLs are root-relative and derive the project folder automatically. Set the optional `YMCA_BASE_PATH` environment variable only when the automatic path does not match your web-server setup.
 
-2. Copy the project folder into your XAMPP htdocs folder.
+## Demo accounts
 
-3. Start Apache and MySQL from the XAMPP Control Panel.
-
-4. Open http://localhost/phpmyadmin and create a database called ymca_sl_db.
-
-5. Import database/ymca_sl_db.sql into that database.
-
-6. Open includes/db.php and check the connection settings:
-
-   ```php
-   $host = 'localhost';
-   $db   = 'ymca_sl_db';
-   $user = 'root';
-   $pass = '';
-   ```
-
-7. Visit http://localhost/ymca-sl-portal/ in your browser.
-
-Making an admin account:
-
-Register a normal account, then run this in the phpMyAdmin SQL tab:
+The SQL file contains seeded user records, but this repository does not publish plain-text passwords. For a fresh account, register through the site. To make that account an administrator in a local development database, run:
 
 ```sql
 UPDATE users SET role = 'admin' WHERE email = 'your-email@example.com';
 ```
 
-Log out and log in again for the change to apply.
+Sign out and back in for the role change to take effect. Use only local test accounts for this academic project.
 
-Project Structure
------------------
+## Seed data notes
 
-```
-ymca-sl-portal/
-|-- index.php
-|-- signup.php
-|-- login.php
-|-- logout.php
-|-- dashboard.php
-|-- profile.php
-|-- events.php
-|-- resources.php
-|-- community.php
-|-- mentorship.php
-|-- style.css
-|-- includes/       - database connection, header, footer, auth helpers
-|-- assets/         - logo and images
-|-- uploads/        - profile pictures
-|-- admin/          - admin panel pages
-`-- database/       - SQL schema and sample data
+The sample resource records still use `example.org` URLs because verified destinations were not supplied. Replace those links with confirmed learning materials before presenting the resource library.
+
+## Project structure
+
+```text
+index.php, about.php, events.php, resources.php, community.php
+login.php, signup.php, dashboard.php, profile.php, mentorship.php
+admin/                 Administration pages
+assets/brand/          YMCA logo variants, palette, typography and icons
+assets/images/         Local image placeholders for offline demos
+assets/css/             Supporting application styles
+config/                 PDO connection and sample configuration
+includes/                Shared templates, helpers and image catalogue
+docs/                    Project documentation
+uploads/                 User-uploaded files (ignored by Git)
+database.sql             Database schema and development seed data
 ```
 
-Security
---------
+## Brand assets
 
-- Passwords are hashed with password_hash() and checked with password_verify()
-- All database queries use prepared statements
-- Output is escaped with htmlspecialchars()
-- The session ID is renewed at login with session_regenerate_id()
-- Logout destroys the session and clears the cookie
-- Admin pages check the user's role on the server
+Brand SVGs are in [`assets/brand/`](assets/brand/). Use the reversed logo on dark backgrounds, the primary or stacked logo on light backgrounds, the icon mark for compact spaces, and the monochrome logo for print. Keep the SVGs' proportions and colours unchanged. The palette and type details are in [`docs/brand-guide.md`](docs/brand-guide.md).
 
-Project Status
---------------
+## Image credits
 
-Done: registration, login, logout, basic dashboard.
-In progress: profiles, events, resources, community, mentorship, admin panel
+Image slots are centralized in `includes/images.php`. Unsplash could not be reached while this pass was prepared, so the site uses local YMCA-pattern placeholders and does not currently request or credit external photographs. [`credits.php`](credits.php) lists the photographer credits automatically when verified images are added; it also lists suggested search terms for the unfilled slots.
 
-# YMCA Sierra Leone Members’ Community
+## Security and local data
 
-A PHP/MySQL community management platform developed for DCOMP207 Web Programming.
-
-## Demo credentials
-
-- Administrator: `admin@ymcasl.org` / `Admin@2026!`
-- Sample member: `alpheous@ymcasl.org` / `Member@2026!`
-
-## Setup
-
-1. Place the project in XAMPP `htdocs`.
-2. Start Apache and MySQL.
-3. Import `database.sql` through phpMyAdmin.
-4. Confirm `config/config.local.php` uses database `ymca_sl`, user `root`, and an empty password.
-5. Visit `http://localhost/web%20programming/WEB-PROGRAMMING-PROJECT-/index.php`.
-
-## Structure
-
-- Public and member PHP pages in the project root
-- `admin/` guarded administration pages
-- `includes/` shared header, footer and security helpers
-- `config/` PDO and local credentials
-- `uploads/` profile and resource uploads
-- `assets/` CSS and presentation files
-- `docs/` ERD, architecture and screenshot checklist
-- `database.sql` database schema and seed data
+Passwords are hashed, database queries use PDO prepared statements, output is escaped, forms use CSRF tokens, and admin pages apply role checks. Local configuration and uploaded files are excluded from Git. Do not add credentials, `.env` files or real member uploads to commits.
 
 ## Team
 
@@ -153,7 +71,3 @@ Team member names and roles should be added before submission.
 ## Live link
 
 No deployment URL has been supplied yet. Add the public hosting URL after deployment.
-
-## Security
-
-The platform uses password hashing, prepared PDO statements, CSRF tokens, secure sessions, role guards, output escaping and upload validation.
