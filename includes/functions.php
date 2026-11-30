@@ -1,6 +1,6 @@
 <?php
 if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_set_cookie_params(['httponly' => true, 'secure' => isset($_SERVER['HTTPS']), 'samesite' => 'Lax']);
+    session_set_cookie_params(['httponly' => true, 'secure' => is_https_request(), 'samesite' => 'Lax']);
     session_start();
 }
 
