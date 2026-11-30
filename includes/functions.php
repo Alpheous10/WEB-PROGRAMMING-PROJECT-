@@ -17,10 +17,22 @@ function current_user(): ?array { return $_SESSION['user'] ?? null; }
 
 function site_base_path(): string
 {
-    $configuredPath = getenv('YMCA_BASE_PATH');
-    if ($configuredPath !== false) {
+    $appConfig = $GLOBALS['app_config'] ?? [];
+    $configuredPath = getenv('APP_BASE_PATH');
+    if ($configuredPath === false || $configuredPath === '') {
+        $configuredPath = $appConfig['APP_BASE_PATH'] ?? '';
+    }
+    if (($configuredPath === false || $configuredPath === '') && getenv('YMCA_BASE_PATH') !== false) {
+        $configuredPath = getenv('YMCA_BASE_PATH');
+    }
+    if ($configuredPath !== false && $configuredPath !== '') {
         $path = '/' . trim($configuredPath, '/');
         return $path === '/' ? '' : $path;
+    }
+
+    $configuredUrlPath = parse_url($appConfig['APP_URL'] ?? '', PHP_URL_PATH);
+    if (is_string($configuredUrlPath) && $configuredUrlPath !== '' && $configuredUrlPath !== '/') {
+        return '/' . trim($configuredUrlPath, '/');
     }
 
     $scriptDirectory = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
@@ -34,6 +46,34 @@ function site_base_path(): string
 function site_path(string $path = ''): string
 {
     return site_base_path() . '/' . ltrim($path, '/');
+}
+
+function is_https_request(): bool
+{
+    $https = strtolower(trim((string)($_SERVER['HTTPS'] ?? '')));
+    if ($https !== '' && $https !== 'off' && $https !== '0') {
+        return true;
+    }
+
+    $forwardedProtocol = strtolower(trim(explode(',', (string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''))[0]));
+    return $forwardedProtocol === 'https';
+}
+
+function site_url(string $path = ''): string
+{
+    $appConfig = $GLOBALS['app_config'] ?? [];
+    $configuredUrl = rtrim((string)($appConfig['APP_URL'] ?? ''), '/');
+    if ($configuredUrl !== '') {
+        return $configuredUrl . '/' . ltrim($path, '/');
+    }
+
+    $host = (string)($_SERVER['HTTP_HOST'] ?? '');
+    if ($host === '' || preg_match('/[\r\n\/?#]/', $host)) {
+        return site_path($path);
+    }
+
+    $scheme = is_https_request() ? 'https' : 'http';
+    return $scheme . '://' . $host . site_path($path);
 }
 
 function site_image(string $key, bool $priority = false, string $class = ''): string

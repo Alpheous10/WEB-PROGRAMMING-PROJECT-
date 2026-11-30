@@ -1,9 +1,30 @@
 <?php
-$configFile = __DIR__ . '/config.local.php';
-if (!file_exists($configFile)) {
-    $configFile = __DIR__ . '/config.sample.php';
+$localConfigFile = __DIR__ . '/config.local.php';
+$productionConfigFile = __DIR__ . '/config.production.php';
+$requestedEnvironment = getenv('APP_ENV');
+$appEnvironment = $requestedEnvironment === false
+    ? (is_file($productionConfigFile) ? 'production' : 'local')
+    : strtolower(trim($requestedEnvironment));
+
+if (!in_array($appEnvironment, ['local', 'production'], true)) {
+    throw new RuntimeException('APP_ENV must be local or production.');
 }
+
+$configFile = $appEnvironment === 'production'
+    ? $productionConfigFile
+    : (is_file($localConfigFile) ? $localConfigFile : __DIR__ . '/config.sample.php');
+
+if (!is_file($configFile)) {
+    throw new RuntimeException('The selected application configuration file is missing.');
+}
+
 $config = require $configFile;
+if (!is_array($config) || ($config['APP_ENV'] ?? $appEnvironment) !== $appEnvironment) {
+    throw new RuntimeException('The selected application configuration is invalid.');
+}
+
+define('APP_ENV', $appEnvironment);
+$GLOBALS['app_config'] = $config;
 
 try {
     $pdo = new PDO(
