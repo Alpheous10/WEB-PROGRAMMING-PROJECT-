@@ -471,3 +471,229 @@ tbody tr:nth-child(even) { background: var(--cream-soft); }
   .external-link-list a { justify-content: space-between; }
   .post-replies { margin-left: var(--space-2); padding-left: var(--space-2); }
 }
+
+
+
+/* ==========================================
+   YCMA HCI ACCESSIBILITY STYLES
+========================================== */
+
+/* Accessibility launcher */
+
+.accessibility-launcher {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9998;
+    padding: 14px 20px;
+    border: 2px solid #ffffff;
+    border-radius: 12px;
+    background: #0A5C44;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.accessibility-launcher:hover {
+    background: #064532;
+}
+
+/* Accessibility panel */
+
+.accessibility-panel {
+    position: fixed;
+    right: 20px;
+    bottom: 85px;
+    z-index: 9999;
+    width: min(360px, calc(100vw - 32px));
+    max-height: 75vh;
+    overflow-y: auto;
+    padding: 22px;
+    background: #ffffff;
+    color: #222222;
+    border: 2px solid #0A5C44;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    font-size: 16px;
+}
+
+.accessibility-panel[hidden] {
+    display: none !important;
+}
+
+.accessibility-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.accessibility-heading h2 {
+    font-size: 21px;
+    margin: 0;
+}
+
+.accessibility-heading button {
+    font-size: 25px;
+    min-width: 40px;
+    min-height: 40px;
+}
+
+.accessibility-group {
+    padding: 15px 0;
+    border-top: 1px solid #cccccc;
+}
+
+.accessibility-group h3 {
+    font-size: 17px;
+    margin: 0 0 12px;
+}
+
+.accessibility-group p {
+    margin: 8px 0;
+}
+
+.accessibility-panel button {
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid #0A5C44;
+    border-radius: 7px;
+    background: #0A5C44;
+    color: #ffffff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.accessibility-panel button:hover {
+    background: #064532;
+}
+
+.accessibility-panel button:focus-visible,
+.accessibility-launcher:focus-visible {
+    outline: 4px solid #F2B705;
+    outline-offset: 3px;
+}
+
+.accessibility-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.accessibility-buttons button[aria-pressed="true"] {
+    background: #F2B705;
+    color: #222222;
+    border-color: #222222;
+}
+
+.accessibility-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0;
+    min-height: 35px;
+    cursor: pointer;
+}
+
+.accessibility-option input {
+    width: 22px;
+    height: 22px;
+    accent-color: #0A5C44;
+}
+
+#ycma-read,
+#ycma-stop-reading,
+#ycma-reset {
+    width: 100%;
+    margin-top: 8px;
+}
+
+#ycma-reading-status {
+    padding: 9px;
+    background: #E8F5EF;
+    border-radius: 6px;
+    color: #064532;
+    font-size: 14px;
+}
+
+/* Skip to main content */
+
+.ycma-skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    z-index: 10000;
+    padding: 12px 18px;
+    background: #000000;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.ycma-skip-link:focus {
+    top: 10px;
+}
+
+/* High contrast mode */
+
+html.ycma-high-contrast,
+html.ycma-high-contrast body {
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+html.ycma-high-contrast body *:not(img):not(video):not(svg) {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+html.ycma-high-contrast a {
+    color: #FFFF00 !important;
+    text-decoration: underline !important;
+}
+
+html.ycma-high-contrast button,
+html.ycma-high-contrast input,
+html.ycma-high-contrast select,
+html.ycma-high-contrast textarea {
+    border: 2px solid #FFFF00 !important;
+}
+
+/* Keyboard focus visibility */
+
+body :focus-visible {
+    outline: 3px solid #D99B00;
+    outline-offset: 3px;
+}
+
+/* Reduced motion */
+
+html.ycma-reduced-motion *,
+html.ycma-reduced-motion *::before,
+html.ycma-reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
+
+/* Mobile accessibility panel */
+
+@media (max-width: 480px) {
+    .accessibility-launcher {
+        right: 12px;
+        bottom: 12px;
+        padding: 12px 15px;
+    }
+
+    .accessibility-panel {
+        right: 12px;
+        bottom: 75px;
+        width: calc(100vw - 24px);
+        max-height: 70vh;
+    }
+}
